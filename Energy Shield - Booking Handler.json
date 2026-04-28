@@ -1,0 +1,473 @@
+{
+  "name": "Energy Shield - Booking Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-submit",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        320
+      ],
+      "id": "0df8bd42-7fc6-483b-8736-0bcd230bd004",
+      "name": "Booking Webhook",
+      "webhookId": "book-appointment"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appW22L5wXyGQFSLT",
+          "mode": "list",
+          "cachedResultName": "Energy Shield",
+          "cachedResultUrl": "https://airtable.com/appW22L5wXyGQFSLT"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblz3k1OASojTQDkH",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appW22L5wXyGQFSLT/tblz3k1OASojTQDkH"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{$json.full_name}}",
+            "Phone": "={{ $json.phone }}",
+            "Address": "={{$json.address}}",
+            "Notes": "=Booked via voice agent",
+            "Status": "New",
+            "City": "={{$json.city}}",
+            "Service_type": "={{$json.service_type}}",
+            "Preferred_Date": "={{ $json.Preferred_Date }}",
+            "Time_Slot": "={{$json.time_slot}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Phoenix ",
+                  "value": "Phoenix "
+                },
+                {
+                  "name": "Avondale ",
+                  "value": "Avondale "
+                },
+                {
+                  "name": "Glendale ",
+                  "value": "Glendale "
+                },
+                {
+                  "name": "Scottsdale ",
+                  "value": "Scottsdale "
+                },
+                {
+                  "name": "Tempe ",
+                  "value": "Tempe "
+                },
+                {
+                  "name": "Peoria",
+                  "value": "Peoria"
+                },
+                {
+                  "name": "Chandler ",
+                  "value": "Chandler "
+                },
+                {
+                  "name": "Gilbert",
+                  "value": "Gilbert"
+                },
+                {
+                  "name": "Goodyear ",
+                  "value": "Goodyear "
+                },
+                {
+                  "name": "Litchfield Park ",
+                  "value": "Litchfield Park "
+                },
+                {
+                  "name": "Fountain Hills ",
+                  "value": "Fountain Hills "
+                },
+                {
+                  "name": "Gold Canyon",
+                  "value": "Gold Canyon"
+                },
+                {
+                  "name": "Florence ",
+                  "value": "Florence "
+                },
+                {
+                  "name": "Wickenburg ",
+                  "value": "Wickenburg "
+                },
+                {
+                  "name": "Maricopa ",
+                  "value": "Maricopa "
+                },
+                {
+                  "name": "Anthem",
+                  "value": "Anthem"
+                },
+                {
+                  "name": "Casa Grande ",
+                  "value": "Casa Grande "
+                },
+                {
+                  "name": "Arlington",
+                  "value": "Arlington"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Service_type",
+              "displayName": "Service_type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Windows",
+                  "value": "Windows"
+                },
+                {
+                  "name": "Doors",
+                  "value": "Doors"
+                },
+                {
+                  "name": "Both",
+                  "value": "Both"
+                },
+                {
+                  "name": "Other",
+                  "value": "Other"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Preferred_Date",
+              "displayName": "Preferred_Date",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Time_Slot",
+              "displayName": "Time_Slot",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Morning 9-12",
+                  "value": "Morning 9-12"
+                },
+                {
+                  "name": "Afternoon 12-5",
+                  "value": "Afternoon 12-5"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "",
+                  "value": ""
+                },
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Confirmed",
+                  "value": "Confirmed"
+                },
+                {
+                  "name": "Cancelled",
+                  "value": "Cancelled"
+                },
+                {
+                  "name": "Completed",
+                  "value": "Completed"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        224
+      ],
+      "id": "8bb2b460-2b6b-440d-87cf-78064f43420c",
+      "name": "Create Appointment",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "IsrWFZogkKiL6iwI",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"Perfect 👍 Your appointment request has been received. Our team will contact you shortly to confirm your booking.\",\n  \"data\": {\n    \"id\": \"{{ $json.id }}\",\n    \"name\": \"{{ $json.fields.Name }}\",\n    \"phone\": \"{{ $json.fields.Phone }}\",\n    \"service\": \"{{ $json.fields.Service_type }}\",\n    \"date\": \"{{ $json.fields.Preferred_Date }}\",\n    \"time\": \"{{ $json.fields.Time_Slot }}\"\n  }\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1104,
+        224
+      ],
+      "id": "2d8964ea-58bd-43d5-9b73-3c6b90a379a4",
+      "name": "Success Response"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"full_name\": \"{{$json.body.full_name}}\",\n  \"phone\": \"{{$json.body.phone}}\",\n  \"address\": \"{{$json.body.address}}\",\n  \"city\": \"{{$json.body.city}}\",\n  \"service_type\": \"{{$json.body.service_type}}\",\n  \"preferred_date\": \"{{$json.body.preferred_date}}\",\n  \"time_slot\": \"{{$json.body.time_slot}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        320
+      ],
+      "id": "6d98ead0-50ea-4d2e-af08-f43f22ae3b7e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const body = $json;\n\n// -----------------------------\n// 1. SAFE STRING CLEANER\n// -----------------------------\nconst clean = (v) =>\n  (v ?? \"\")\n    .toString()\n    .replace(/local/i, \"\")\n    .trim();\n\n// -----------------------------\n// 2. DATE SELF-HEAL → DATE OBJECT (NO TIME SHIFT)\n// -----------------------------\nlet rawDate = clean(body.preferred_date);\n\nlet preferred_date = null;\n\nif (rawDate.includes(\"/\")) {\n  const [m, d, y] = rawDate.split(\"/\");\n\n  // ✅ LOCAL DATE ONLY (NO TIME, NO TZ SHIFT)\n  preferred_date = new Date(y, m - 1, d);\n\n} else if (rawDate.includes(\"-\")) {\n  const [y, m, d] = rawDate.split(\"-\");\n\n  // ✅ LOCAL DATE ONLY (NO TIME, NO TZ SHIFT)\n  preferred_date = new Date(y, m - 1, d);\n}\n\n// validate\nif (!preferred_date || isNaN(preferred_date.getTime())) {\n  preferred_date = null;\n}\n\n// -----------------------------\n// 3. CITY MAP (KEEP TRAILING SPACES AS REQUESTED)\n// -----------------------------\nconst cityMap = {\n  \"phoenix\": \"Phoenix \",\n  \"avondale\": \"Avondale \",\n  \"glendale\": \"Glendale \",\n  \"scottsdale\": \"Scottsdale \",\n  \"tempe\": \"Tempe \",\n  \"peoria\": \"Peoria \",\n  \"chandler\": \"Chandler \",\n  \"gilbert\": \"Gilbert \",\n  \"goodyear\": \"Goodyear \",\n  \"litchfield park\": \"Litchfield Park \",\n  \"fountain hills\": \"Fountain Hills \",\n  \"gold canyon\": \"Gold Canyon \",\n  \"florence\": \"Florence \",\n  \"wickenburg\": \"Wickenburg \",\n  \"maricopa\": \"Maricopa \",\n  \"anthem\": \"Anthem \",\n  \"casa grande\": \"Casa Grande \",\n  \"arlington\": \"Arlington \"\n};\n\nconst cityKey = (body.city || \"\")\n  .toString()\n  .toLowerCase()\n  .trim();\n\nconst city = cityMap[cityKey] || null;\n\n// -----------------------------\n// 4. PHONE CLEANING\n// -----------------------------\nlet phone = (body.phone || \"\")\n  .toString()\n  .replace(/\\D/g, \"\");\n\nif (phone.length < 10) phone = null;\n\n// -----------------------------\n// 5. NAME NORMALIZATION\n// -----------------------------\nconst full_name = (body.full_name || \"\")\n  .toString()\n  .trim()\n  .replace(/\\s+/g, \" \")\n  .replace(/\\b\\w/g, c => c.toUpperCase());\n\n// -----------------------------\n// 6. ADDRESS\n// -----------------------------\nconst address = (body.address || \"\").toString().trim();\n\n// -----------------------------\n// 7. SERVICE TYPE\n// -----------------------------\nconst rawService = (body.service_type || \"\")\n  .toString()\n  .toLowerCase()\n  .trim();\n\nlet service_type = null;\n\nif (rawService.includes(\"window\") || rawService.includes(\"windows\")) {\n  service_type = \"Windows\";\n}\nelse if (rawService.includes(\"door\") || rawService.includes(\"doors\")) {\n  service_type = \"Doors\";\n}\nelse if (\n  rawService.includes(\"both\") ||\n  (rawService.includes(\"window\") && rawService.includes(\"door\"))\n) {\n  service_type = \"Both\";\n}\nelse {\n  service_type = null;\n}\n\n// -----------------------------\n// 8. TIME SLOT HEAL\n// -----------------------------\n// -----------------------------\n// 8. TIME SLOT HEAL (FUZZY + STRICT OUTPUT)\n// -----------------------------\n\nconst rawTime = (body.time_slot || \"\")\n  .toString()\n  .toLowerCase()\n  .trim();\n\n// normalize noise words\nconst t = rawTime\n  .replace(/[\\.,\\-]/g, \" \")\n  .replace(/\\s+/g, \" \")\n  .trim();\n\nlet time_slot = null;\n\n// -----------------------------\n// MORNING DETECTION\n// -----------------------------\nif (\n  t.includes(\"morning\") ||\n  t.includes(\"am\") ||\n  t.includes(\"9\") ||\n  t.includes(\"10\") ||\n  t.includes(\"11\") ||\n  t.includes(\"before noon\") ||\n  t.includes(\"early\")\n) {\n  time_slot = \"Morning 9-12\";\n}\n\n// -----------------------------\n// AFTERNOON DETECTION\n// -----------------------------\nelse if (\n  t.includes(\"afternoon\") ||\n  t.includes(\"pm\") ||\n  t.includes(\"12\") ||\n  t.includes(\"1\") ||\n  t.includes(\"2\") ||\n  t.includes(\"3\") ||\n  t.includes(\"4\") ||\n  t.includes(\"5\") ||\n  t.includes(\"after lunch\")\n) {\n  time_slot = \"Afternoon 12-5\";\n}\n\n// -----------------------------\n// EVENING FALLBACK → map to afternoon (since you only allow 2 slots)\nelse if (\n  t.includes(\"evening\") ||\n  t.includes(\"6\") ||\n  t.includes(\"7\")\n) {\n  time_slot = \"Afternoon 12-5\";\n}\n\n// -----------------------------\n// DEFAULT\n// -----------------------------\nelse {\n  time_slot = null;\n}\n// -----------------------------\n// 9. VALIDATION\n// -----------------------------\nconst valid =\n  !!full_name &&\n  !!phone &&\n  !!address &&\n  !!city &&\n  !!service_type &&\n  !!preferred_date &&\n  !!time_slot;\n\n// -----------------------------\n// 10. OUTPUT\n// -----------------------------\nreturn {\n  json: {\n    full_name,\n    phone,\n    address,\n    city,\n    service_type,\n    time_slot,\n\n    // ✅ REAL DATE OBJECT (DATE ONLY, NO TIME SHIFT)\n    Preferred_Date: preferred_date,\n\n    valid,\n    errors: valid ? [] : [\"Auto-heal failed: missing or invalid fields\"]\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        320
+      ],
+      "id": "df48c37c-4b26-4e92-b5d2-4ebc855a741f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "07c99fd0-5c40-4fc4-8d4c-e8273b2e07dd",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        656,
+        320
+      ],
+      "id": "e09b6540-a857-4cc3-bc7d-af7ad67456fe",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"error\",\n  \"message\": \"I couldn't process your booking yet. Some details need correction.\",\n  \"issues\": \"{{$json.errors}}\",\n  \"next_step\": \"Let’s fix it together — I’ll help you complete your booking.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        416
+      ],
+      "id": "43c3fab6-f791-46d2-bc15-c8fb65fe0f43",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Booking Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Appointment": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Appointment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "069eba17-4d55-4361-81dd-8c3732fe9850",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ecc626ea426d4773268053857dc204ccf8027ea6b73bb3755d118cd63fbfd05"
+  },
+  "id": "q4CiTyKssUfSc5Da",
+  "tags": []
+}
